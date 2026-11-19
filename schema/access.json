@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "form/v1",
+  "provider": "godaddy",
+  "category": "access",
+  "schema": {
+    "columns": [
+      {
+        "name": "apiKey",
+        "valueType": "text",
+        "labelKey": "plugin.godaddy-dns.access.apiKey.label",
+        "tooltipKey": "plugin.godaddy-dns.access.apiKey.tooltip",
+        "tooltipHtml": true,
+        "placeholderKey": "plugin.godaddy-dns.access.apiKey.placeholder",
+        "required": true
+      },
+      {
+        "name": "apiSecret",
+        "valueType": "secret",
+        "labelKey": "plugin.godaddy-dns.access.apiSecret.label",
+        "tooltipKey": "plugin.godaddy-dns.access.apiSecret.tooltip",
+        "tooltipHtml": true,
+        "placeholderKey": "plugin.godaddy-dns.access.apiSecret.placeholder",
+        "secret": true,
+        "required": true
+      }
+    ]
+  }
+}

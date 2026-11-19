@@ -1,0 +1,10 @@
+{
+  "plugin.godaddy-dns.name": "GoDaddy",
+  "plugin.godaddy-dns.description": "通过 GoDaddy 完成 ACME DNS-01 验证。",
+  "plugin.godaddy-dns.access.apiKey.label": "GoDaddy API Key",
+  "plugin.godaddy-dns.access.apiKey.tooltip": "这是什么？请参阅 <a href=\"https://developer.godaddy.com/\" target=\"_blank\">https://developer.godaddy.com/</a>",
+  "plugin.godaddy-dns.access.apiKey.placeholder": "请输入 GoDaddy API Key",
+  "plugin.godaddy-dns.access.apiSecret.label": "GoDaddy API Secret",
+  "plugin.godaddy-dns.access.apiSecret.tooltip": "这是什么？请参阅 <a href=\"https://developer.godaddy.com/\" target=\"_blank\">https://developer.godaddy.com/</a>",
+  "plugin.godaddy-dns.access.apiSecret.placeholder": "请输入 GoDaddy API Secret"
+}

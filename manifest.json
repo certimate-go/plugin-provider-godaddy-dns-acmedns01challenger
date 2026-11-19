@@ -1,0 +1,18 @@
+{
+  "access_provider_type": "godaddy",
+  "binary": "godaddy-dns.exe",
+  "capability": "dns",
+  "description": "ACME DNS-01 via GoDaddy.",
+  "display_name_key": "plugin.godaddy-dns.name",
+  "icon": "icon.svg",
+  "min_core_version": "",
+  "protocol_version": 4,
+  "provider_type": "godaddy-dns",
+  "provider_aliases": [
+    "godaddy"
+  ],
+  "usages": [
+    "dns"
+  ],
+  "version": "0.1.0"
+}

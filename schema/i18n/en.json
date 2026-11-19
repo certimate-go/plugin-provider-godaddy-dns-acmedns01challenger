@@ -1,0 +1,10 @@
+{
+  "plugin.godaddy-dns.name": "GoDaddy",
+  "plugin.godaddy-dns.description": "ACME DNS-01 via GoDaddy.",
+  "plugin.godaddy-dns.access.apiKey.label": "GoDaddy API key",
+  "plugin.godaddy-dns.access.apiKey.tooltip": "For more information, see <a href=\"https://developer.godaddy.com/\" target=\"_blank\">https://developer.godaddy.com/</a>",
+  "plugin.godaddy-dns.access.apiKey.placeholder": "Please enter GoDaddy API key",
+  "plugin.godaddy-dns.access.apiSecret.label": "GoDaddy API secret",
+  "plugin.godaddy-dns.access.apiSecret.tooltip": "For more information, see <a href=\"https://developer.godaddy.com/\" target=\"_blank\">https://developer.godaddy.com/</a>",
+  "plugin.godaddy-dns.access.apiSecret.placeholder": "Please enter GoDaddy API secret"
+}
