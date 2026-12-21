@@ -23,8 +23,10 @@ import (
 )
 
 type accessConfig struct {
-	ApiKey    string `json:"apiKey"`
-	ApiSecret string `json:"apiSecret"`
+	AuthMethod          string `json:"authMethod"`
+	PersonalAccessToken string `json:"personalAccessToken"`
+	ApiKey              string `json:"apiKey"`
+	ApiSecret           string `json:"apiSecret"`
 }
 
 type server struct {
@@ -93,8 +95,10 @@ func newChallenger(req *plugin.Request, settings dnsSettings) (core.ACMEChalleng
 	}
 
 	provider, err := chlgimpl.NewChallenger(&chlgimpl.ChallengerConfig{
-		ApiKey:    credentials.ApiKey,
-		ApiSecret: credentials.ApiSecret,
+		AuthMethod:          credentials.AuthMethod,
+		PersonalAccessToken: credentials.PersonalAccessToken,
+		ApiKey:              credentials.ApiKey,
+		ApiSecret:           credentials.ApiSecret,
 
 		DnsTTL: settings.TTL,
 	})

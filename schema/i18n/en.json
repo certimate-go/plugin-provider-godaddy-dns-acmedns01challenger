@@ -6,5 +6,11 @@
   "plugin.godaddy-dns.access.apiKey.placeholder": "Please enter GoDaddy API key",
   "plugin.godaddy-dns.access.apiSecret.label": "GoDaddy API secret",
   "plugin.godaddy-dns.access.apiSecret.tooltip": "For more information, see <a href=\"https://developer.godaddy.com/\" target=\"_blank\">https://developer.godaddy.com/</a>",
-  "plugin.godaddy-dns.access.apiSecret.placeholder": "Please enter GoDaddy API secret"
+  "plugin.godaddy-dns.access.apiSecret.placeholder": "Please enter GoDaddy API secret",
+  "plugin.godaddy-dns.access.authMethod.label": "GoDaddy API authentication method",
+  "plugin.godaddy-dns.access.authMethod.apikey": "API key",
+  "plugin.godaddy-dns.access.authMethod.pat": "Personal access token",
+  "plugin.godaddy-dns.access.personalAccessToken.label": "GoDaddy personal access token",
+  "plugin.godaddy-dns.access.personalAccessToken.placeholder": "Please enter GoDaddy personal access token",
+  "plugin.godaddy-dns.access.personalAccessToken.tooltip": "For more information, see <a href=\"https://developer.godaddy.com/en/personal-access-token\" target=\"_blank\">https://developer.godaddy.com/en/personal-access-token</a>"
 }

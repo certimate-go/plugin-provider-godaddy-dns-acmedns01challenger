@@ -351,3 +351,21 @@ func assertNoSecrets(t *testing.T, got *core.AccessCheckResult) {
 		t.Errorf("diagnostics leaked secret material: %v", got.Diagnostics)
 	}
 }
+
+func TestPersonalAccessToken(t *testing.T) {
+	probe := serve(t, http.StatusOK, passBody())
+	cfg := validConfig()
+	cfg["authMethod"] = "pat"
+	cfg["personalAccessToken"] = "test-token"
+	result, err := newTestChecker(t, probe.server).Check(t.Context(), cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result.Status != core.AccessCheckStatusPassed || len(probe.got) != 1 || probe.got[0].header.Get("Authorization") != "Bearer test-token" {
+		t.Fatal("expected a successful bearer token probe")
+	}
+	cfg["personalAccessToken"] = ""
+	if _, err := parseConfig(cfg); !errors.Is(err, core.ErrAccessCheckConfigInvalid) {
+		t.Fatal("missing token must not fall back to a saved key")
+	}
+}

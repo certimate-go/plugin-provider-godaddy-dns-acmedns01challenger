@@ -6,5 +6,11 @@
   "plugin.godaddy-dns.access.apiKey.placeholder": "请输入 GoDaddy API Key",
   "plugin.godaddy-dns.access.apiSecret.label": "GoDaddy API Secret",
   "plugin.godaddy-dns.access.apiSecret.tooltip": "这是什么？请参阅 <a href=\"https://developer.godaddy.com/\" target=\"_blank\">https://developer.godaddy.com/</a>",
-  "plugin.godaddy-dns.access.apiSecret.placeholder": "请输入 GoDaddy API Secret"
+  "plugin.godaddy-dns.access.apiSecret.placeholder": "请输入 GoDaddy API Secret",
+  "plugin.godaddy-dns.access.authMethod.label": "GoDaddy API 认证方式",
+  "plugin.godaddy-dns.access.authMethod.apikey": "API Key",
+  "plugin.godaddy-dns.access.authMethod.pat": "Personal Access Token",
+  "plugin.godaddy-dns.access.personalAccessToken.label": "GoDaddy Personal Access Token",
+  "plugin.godaddy-dns.access.personalAccessToken.placeholder": "请输入 GoDaddy Personal Access Token",
+  "plugin.godaddy-dns.access.personalAccessToken.tooltip": "请参阅 <a href=\"https://developer.godaddy.com/en/personal-access-token\" target=\"_blank\">https://developer.godaddy.com/en/personal-access-token</a>"
 }
