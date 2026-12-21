@@ -25,8 +25,9 @@ type checker struct {
 }
 
 type checkConfig struct {
-	ApiKey    string
-	ApiSecret string
+	PersonalAccessToken string
+	ApiKey              string
+	ApiSecret           string
 }
 
 var _ Provider = (*checker)(nil)
@@ -94,6 +95,17 @@ func parseConfig(config map[string]any) (*checkConfig, error) {
 		return nil, fmt.Errorf("%w: config fields are malformed", core.ErrAccessCheckConfigInvalid)
 	}
 
+	switch wire.AuthMethod {
+	case "pat":
+		token := strings.TrimSpace(wire.PersonalAccessToken)
+		if token == "" {
+			return nil, fmt.Errorf("%w: personalAccessToken is required", core.ErrAccessCheckConfigInvalid)
+		}
+		return &checkConfig{PersonalAccessToken: token}, nil
+	case "", "apikey":
+	default:
+		return nil, fmt.Errorf("%w: unsupported GoDaddy authentication method", core.ErrAccessCheckConfigInvalid)
+	}
 	cfg := &checkConfig{
 		ApiKey:    strings.TrimSpace(wire.ApiKey),
 		ApiSecret: strings.TrimSpace(wire.ApiSecret),
@@ -109,6 +121,9 @@ func parseConfig(config map[string]any) (*checkConfig, error) {
 }
 
 func (c *checkConfig) redact() []string {
+	if c.PersonalAccessToken != "" {
+		return []string{c.PersonalAccessToken}
+	}
 	return []string{c.ApiKey, c.ApiSecret}
 }
 
@@ -125,7 +140,11 @@ func (c *checker) newProbe(ctx context.Context, cfg *checkConfig) (*http.Request
 		return nil, err
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "sso-key "+cfg.ApiKey+":"+cfg.ApiSecret)
+	if cfg.PersonalAccessToken != "" {
+		req.Header.Set("Authorization", "Bearer "+cfg.PersonalAccessToken)
+	} else {
+		req.Header.Set("Authorization", "sso-key "+cfg.ApiKey+":"+cfg.ApiSecret)
+	}
 	return req, nil
 }
 
@@ -149,6 +168,8 @@ func (c *checker) classify(status int, _ []byte, diagnostics []string, cfg *chec
 }
 
 type accessConfig struct {
-	ApiKey    string `json:"apiKey"`
-	ApiSecret string `json:"apiSecret"`
+	AuthMethod          string `json:"authMethod"`
+	PersonalAccessToken string `json:"personalAccessToken"`
+	ApiKey              string `json:"apiKey"`
+	ApiSecret           string `json:"apiSecret"`
 }

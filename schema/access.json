@@ -5,13 +5,50 @@
   "schema": {
     "columns": [
       {
+        "name": "authMethod",
+        "valueType": "select",
+        "labelKey": "plugin.godaddy-dns.access.authMethod.label",
+        "required": true,
+        "default": "pat",
+        "options": [
+          {
+            "value": "apikey",
+            "labelKey": "plugin.godaddy-dns.access.authMethod.apikey"
+          },
+          {
+            "value": "pat",
+            "labelKey": "plugin.godaddy-dns.access.authMethod.pat"
+          }
+        ]
+      },
+      {
         "name": "apiKey",
         "valueType": "text",
         "labelKey": "plugin.godaddy-dns.access.apiKey.label",
         "tooltipKey": "plugin.godaddy-dns.access.apiKey.tooltip",
         "tooltipHtml": true,
         "placeholderKey": "plugin.godaddy-dns.access.apiKey.placeholder",
-        "required": true
+        "dependencies": [
+          "authMethod"
+        ],
+        "visibleWhen": [
+          {
+            "field": "authMethod",
+            "op": "eq",
+            "values": [
+              "apikey"
+            ]
+          }
+        ],
+        "requiredWhen": [
+          {
+            "field": "authMethod",
+            "op": "eq",
+            "values": [
+              "apikey"
+            ]
+          }
+        ]
       },
       {
         "name": "apiSecret",
@@ -21,7 +58,57 @@
         "tooltipHtml": true,
         "placeholderKey": "plugin.godaddy-dns.access.apiSecret.placeholder",
         "secret": true,
-        "required": true
+        "dependencies": [
+          "authMethod"
+        ],
+        "visibleWhen": [
+          {
+            "field": "authMethod",
+            "op": "eq",
+            "values": [
+              "apikey"
+            ]
+          }
+        ],
+        "requiredWhen": [
+          {
+            "field": "authMethod",
+            "op": "eq",
+            "values": [
+              "apikey"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "personalAccessToken",
+        "valueType": "secret",
+        "secret": true,
+        "labelKey": "plugin.godaddy-dns.access.personalAccessToken.label",
+        "placeholderKey": "plugin.godaddy-dns.access.personalAccessToken.placeholder",
+        "tooltipKey": "plugin.godaddy-dns.access.personalAccessToken.tooltip",
+        "tooltipHtml": true,
+        "dependencies": [
+          "authMethod"
+        ],
+        "visibleWhen": [
+          {
+            "field": "authMethod",
+            "op": "eq",
+            "values": [
+              "pat"
+            ]
+          }
+        ],
+        "requiredWhen": [
+          {
+            "field": "authMethod",
+            "op": "eq",
+            "values": [
+              "pat"
+            ]
+          }
+        ]
       }
     ]
   }
